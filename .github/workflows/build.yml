@@ -30,14 +30,14 @@ jobs:
         include:
           - image_name: bazzite-ce
             base_image: ghcr.io/ublue-os/bazzite:stable
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
           - image_name: bazzite-ce-deck
             base_image: ghcr.io/ublue-os/bazzite-deck:stable
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
           # Armada publishes arm64 only, so its derivative builds natively on arm.
           - image_name: armada-ce
             base_image: ghcr.io/armada-os/armada:stable
-            runner: ubuntu-24.04-arm
+            runner: ubuntu-26.04-arm
 
     permissions:
       contents: read
@@ -152,7 +152,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         with:
           # be careful when upgrading major versions
-          cosign-release: 'v3.1.2'
+          cosign-release: 'v3.1.5'
 
       - name: Sign container image
         id: sign-image
