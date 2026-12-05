@@ -1,6 +1,6 @@
 # Base image (override with --build-arg BASE_IMAGE=..., e.g. ghcr.io/ublue-os/bazzite-deck:stable)
 # Must be declared before the first FROM to be usable in a FROM line
-ARG BASE_IMAGE=ghcr.io/ublue-os/bazzite:stable
+ARG BASE_IMAGE=ghcr.io/ublue-os/bazzite:stable@sha256:a6061d1f2e9399d39b4a523c1b8e85275e65f53c456ae87e778e5646ed51420d
 
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
