@@ -7,12 +7,11 @@ cp -avf "/ctx/system_files"/. /
 
 ### Packages
 
-# No added packages on arm
+# The quad9ctl COPR only builds x86_64, so the aarch64 (Armada) image goes without.
 if [[ "$(uname -m)" == x86_64 ]]; then
   dnf5 -y copr enable kreed/quad9ctl
 
   INCLUDED_PACKAGES=(
-    java-25-openjdk
     quad9ctl
     )
 
